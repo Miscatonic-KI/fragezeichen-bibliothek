@@ -61,6 +61,31 @@ textarea{width:100%;min-height:80px;padding:10px;border-radius:12px;border:1px s
 .tl{text-align:center;padding:6px 2px}.tl svg{width:118px;height:auto}.tc{font-size:11.5px;color:var(--mut);margin-top:2px;min-height:14px;line-height:1.3}
 #ts{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--card);border:1px solid var(--pink);color:var(--ink);padding:10px 16px;border-radius:22px;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:.25s;z-index:30;font-size:14px;max-width:90vw;text-align:center}#ts.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .empty{text-align:center;color:var(--mut);padding:24px}
+/* === Design-Update: Silber, keine Überlappung, klarere Balken ===
+/* Silber-Töne (hell und dunkel) */
+:root{--silver:#8f96a6;--pinkhi:#c95f86}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mut:#b4b8c4;--sil:#7d8291;--sil2:#3b3943;--silver:#d3d6df;--pinkhi:#f7c9db}}
+:root[data-theme="dark"]{--mut:#b4b8c4;--sil:#7d8291;--sil2:#3b3943;--silver:#d3d6df;--pinkhi:#f7c9db}
+
+/* Statistik-Karte: Abstand zur A–Z-Leiste, nichts wird mehr abgeschnitten */
+.stats{margin:10px 14px 10px 40px}
+.big b{color:var(--silver);font-weight:600}
+.au u{color:var(--silver)}
+
+/* Balken: Verlauf endet in hellem Rosa, das Ende des gefüllten Teils bleibt sichtbar */
+.bar i{background:linear-gradient(90deg,var(--pink),var(--pinkhi))}
+
+/* Suchzeile und Buttons */
+input[type=search]{text-overflow:ellipsis;font-size:14px}
+.dice{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+#ad,#bd{width:44px;padding:0;font-size:20px}
+#bd{color:var(--silver);border-color:var(--sil)}
+.dice svg{flex:none}
+
+/* Filter-Reiter: genug Luft für „Vorhanden" */
+.tabs button{flex:1 1 auto;padding:7px 10px;white-space:nowrap}
+.tabs select{flex:1.3 1 0;padding:7px 8px}
+
 </style></head><body>
 <header><h1>Die drei <b>???</b></h1><div class="sub">Meine Bibliothek</div></header>
 <div class="stats" id="st"></div>
